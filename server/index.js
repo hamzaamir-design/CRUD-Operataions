@@ -1,19 +1,20 @@
+require('dotenv').config();
 const express = require('express')
 const mongoose = require('mongoose')
 const cors = require('cors')
 const UserModel = require('./models/User')
+
 
 const app = express();
 
 app.use(cors());
 app.use(express.json())
 
-mongoose.connect(
-    "mongodb+srv://hamzaAmir:Pak1470@crud.v9txyo3.mongodb.net/crudUsers?retryWrites=true&w=majority&appName=CRUD"
-)
-    .then(() => console.log("MongoDB Connected!"))
-    .catch(err => console.log(err));
+const mongoURI = process.env.MONGO_URI;
 
+mongoose.connect(mongoURI) 
+    .then(() => console.log("MongoDB connected"))
+    .catch((err) => console.error("MongoDB connection error:", err));
 
 app.get("/", (req, res) => {
     UserModel.find({})
